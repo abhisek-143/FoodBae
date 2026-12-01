@@ -3,13 +3,13 @@ import { MdOutlineCurrencyRupee, MdOutlineShoppingCart } from "react-icons/md";
 import { IoStarSharp } from "react-icons/io5";
 import { Link, useNavigate } from "react-router-dom";
 
-const BASE_URL = (import.meta.env.VITE_API_URL || "").replace(/\/+$/, "");
+const BASE_URL = import.meta.env.VITE_BASE_URL
 
 // Always returns a valid URL with exactly one slash between host and path
 
 const Foodcard = ({ item }) => {
   const navigate = useNavigate();
-  console.log(item)
+  console.log(BASE_URL)
 
   return (
     <div
