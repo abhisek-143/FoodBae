@@ -30,13 +30,13 @@ DEBUG = 'RENDER' not in os.environ
 ALLOWED_HOSTS = [
     'localhost',
     '127.0.0.1',
-    '.render.com',
+    '.onrender.com',
 ]
 
 
 CORS_ALLOWED_ORIGINS = [
     'http://localhost:5173',
-    'https://food-bae-odb4.vercel.app',
+    'https://food-bae-inky.vercel.app',
 ]
 
 INSTALLED_APPS = [
