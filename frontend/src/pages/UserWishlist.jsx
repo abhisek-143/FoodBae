@@ -32,6 +32,7 @@ const UserWishlist = () => {
       });
   }, [deletation,loading]);
 
+  console.log(wishlistCount)
   const removeCartItemHandler = async (food_id) => {
     try {
       const response = await fetch(
@@ -57,7 +58,6 @@ const UserWishlist = () => {
   };
 
 
-  console.log(foods)
   return (
     <Userlayout>
       {loading? (
@@ -80,7 +80,7 @@ const UserWishlist = () => {
             #Favorite Foods (Wishlists) :
           </span>
         </div>
-        {foods ? (
+        {wishlistCount != 0 ? (
           <div className="min-h-100 ">
             <div className="grid md:grid-cols-2 lg:grid-cols-3 grid-cols-1 lg:p-15 p-5 md:p-10 gap-4">
               {/* mapping method to show all cart items in the Cart */}

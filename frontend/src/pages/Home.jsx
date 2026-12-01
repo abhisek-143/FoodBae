@@ -7,32 +7,34 @@ import Foodcard from "../components/Foodcard";
 import { IoFastFood } from "react-icons/io5";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
+import { useNavigate } from "react-router-dom";
 
 const Home = () => {
   const BASE_URL = import.meta.env.VITE_BASE_URL;
   const [foods, setFoods] = useState([]);
+  const userId = localStorage.getItem("userId")
   const burgerRef = useRef(null);
   const topFoodRef = useRef(null);
-  const [loading, setLoading] = useState(true);
+  const navigate = useNavigate()
   
-
 
 
   //Top rated food of the week ....fetching data
   useEffect(() => {
+    if(!userId) {
+  navigate("/user-login")
+}
+
     fetch(`${BASE_URL}/api/user/top-rated-foods/`, {
       method: "GET",
     })
       .then((res) => res.json())
       .then((data) => {
-        console.log(data)
         setFoods(data);
-        setLoading(false);
       });
-  }, [BASE_URL,loading]);
+  }, [BASE_URL]);
 
 
-  console.log(foods)
   //gsap animation
   useGSAP(() => {
     if (!burgerRef.current) return;
@@ -53,17 +55,11 @@ const Home = () => {
       x: 0,
       scale: 1,
     });
-  }, [loading,BASE_URL]);
+  }, [BASE_URL]);
 
 
   return (
     <Userlayout>
-      {loading ? (
-                <div className="flex justify-center h-screen w-full items-center">
-          <p>Loading...</p>
-        </div>
-
-      ) : (
                 <main className="min-h-screen">
           {/* section 1 ...implementing search food   */}
           <section className="grid md:grid-cols-2 grid-cols-1 lg:ps-30 md:max-h-110 w-full items-center ps-3 pt-10 md:pt-3 md:p-20 md:ps-10">
@@ -157,7 +153,7 @@ const Home = () => {
           </section>
         </main>
 
-      )}
+      
     </Userlayout>
   );
 };

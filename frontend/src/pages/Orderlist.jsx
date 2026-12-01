@@ -18,7 +18,7 @@ const Orderlist = () => {
       navigate("/user-login")
     }
 
-    fetch(`${BASE_URL}/api/user/orders/orderlists/`)
+    fetch(`${BASE_URL}/api/user/orders/orderlists/${userId}/`)
       .then((res) => res.json())
       .then((data) => {
         setOrders(data);
