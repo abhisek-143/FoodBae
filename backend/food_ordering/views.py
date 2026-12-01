@@ -112,6 +112,7 @@ def Auth_User_Register_View(request):
     if password != confirmpassword :
         return Response({"message":"password and confirm password are not matched !"})
     user = User.objects.filter(Q(email=email)| Q(phone=phone))
+    print(user)
     if user:
         return Response({"message":"email or phone number already exist !"},status=status.HTTP_409_CONFLICT)
     User.objects.create(firstname=firstname,lastname=lastname,email=email,password=make_password(password),gender=gender,pincode=pincode,phone=phone,profile_image=profile_image)
@@ -189,7 +190,7 @@ def Add_CartItem_View(request, id):
         return Response({"message": "Food not found!"}, status=status.HTTP_404_NOT_FOUND)
 
     try:
-        user = User.objects.get(user_id)
+        user = User.objects.get(id=user_id)
         print(user)
     except (User.DoesNotExist, ValueError):
         return Response({"message": "User not found!"}, status=status.HTTP_404_NOT_FOUND)
@@ -288,8 +289,11 @@ def Place_Order_View(request):
             
 
 @api_view(["GET"])
-def My_Orders_List_View(request):
-    orders = Order.objects.all()
+def My_Orders_List_View(request,id):
+    user = User.objects.get(id=id)
+    if not user:
+        return Response(status=status.HTTP_400_BAD_REQUEST)
+    orders = Order.objects.filter(user=user)
     serializer = OrderSerializer(orders,many=True)
     return Response(serializer.data,status=status.HTTP_200_OK)
 
